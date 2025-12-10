@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b0f" />
+  <title>PORTFOLIO — Stranger Theme</title>
+
+  <!-- Fonts (free, Stranger-Things-like vibe) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;600;800&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    /* ==========================================================
+       STRANGER THEME SINGLE-FILE PORTFOLIO
+       - Dark synthwave palette
+       - Red neon typography & VHS noise
+       - Upside-Down mode, glitches, typewriter, parallax
+       - Sections: Intro, Home, Projects, Skills, Experience, Contact
+       - Fully responsive, no external JS libs
+       ========================================================== */
+
+    :root{
+      --bg:#0b0b0f;              /* deep night */
+      --bg-2:#101018;            /* elevated */
+      --bg-3:#141421;            /* card */
+      --red:#e50914;             /* neon red */
+      --pink:#ff1f4b;            /* hot accent */
+      --violet:#6b46c1;
+      --cyan:#39c6ff;
+      --lime:#9be15d;
+
+      --text:#f8f8ff;
+      --muted:#a7a8bb;
+      --border:rgba(255,255,255,.08);
+
+      --shadow-lg:0 20px 60px rgba(0,0,0,.55);
+      --radius:14px;
+      --radius-sm:10px;
+
+      --font-head:"Cinzel", serif;   /* evokes Benguiat vibes */
+      --font-body:"Inter",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+
+      --scanline: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,.06) 0,
+        rgba(255,255,255,.06) 1px,
+        transparent 2px,
+        transparent 3px
+      );
+      --grain:url("data:image/svg+xml;utf8,\
+      <svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'>\
+        <filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/></filter>\
+        <rect width='100%' height='100%' filter='url(%23n)' opacity='.08'/>\
+      </svg>");
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;background:radial-gradient(1200px 600px at 50% -10%,rgba(229,9,20,.2),transparent 70%),var(--bg);
+      color:var(--text);font-family:var(--font-body);
+      -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* ===================== INTRO ===================== */
+    #intro{
+      position:fixed;inset:0;z-index:9999;background:linear-gradient(#000 0%, #07070d 60%, #000 100%);
+      display:grid;place-items:center;overflow:hidden;pointer-events:none;
+    }
+    .intro-wrap{position:relative;transform-style:preserve-3d;perspective:800px;width:min(92vw,780px);height:220px}
+    .intro-neon{
+      position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+      letter-spacing:.18em;text-shadow:0 0 12px rgba(229,9,20,.65),0 0 28px rgba(229,9,20,.35);
+      font-family:var(--font-head);font-weight:900;font-size:clamp(2.2rem,6vw,5.2rem);color:var(--red);
+      border:2px solid rgba(229,9,20,.35);border-radius:var(--radius);box-shadow:inset 0 0 40px rgba(229,9,20,.15), 0 0 80px rgba(229,9,20,.2);
+      background:
+        radial-gradient(200px 80px at 50% 10%, rgba(229,9,20,.15), transparent),
+        linear-gradient( to bottom, rgba(255,255,255,.05), rgba(255,255,255,0) 30%),
+        var(--scanline);
+      animation:doorGlow 1.8s ease-in-out infinite alternate;
+    }
+    .intro-sub{
+      position:absolute;bottom:-46px;left:50%;transform:translateX(-50%);
+      color:var(--muted);font-weight:600;letter-spacing:.35em;font-size:.78rem;text-transform:uppercase;
+      opacity:0;animation:fadeIn .9s ease 2.3s forwards;
+    }
+    .neon-border{
+      position:absolute;inset:-8px;border:3px solid rgba(229,9,20,.2);border-radius:22px;
+      filter:blur(6px);opacity:.8;animation:pulse 2.4s ease-in-out infinite alternate;
+    }
+    .intro-vcrt::after{
+      content:"";position:absolute;inset:-80px;background:var(--grain),var(--scanline);mix-blend-mode:overlay;opacity:.65;
+      animation:noise 1.6s steps(8) infinite;
+    }
+    .intro-flare{
+      position:absolute;inset:0;pointer-events:none;background:
+        radial-gradient(450px 100px at 50% 0, rgba(229,9,20,.25), transparent 70%),
+        radial-gradient(480px 140px at 50% 100%, rgba(229,9,20,.15), transparent 70%);
+      opacity:0;animation:fadeIn .7s ease .8s forwards;
+    }
+
+    @keyframes doorGlow{from{transform:rotateX(6deg) scale(.98)}to{transform:rotateX(0) scale(1)}}
+    @keyframes pulse{from{opacity:.55}to{opacity:.95}}
+    @keyframes noise{0%{background-position:0 0,0 0}100%{background-position:200px 120px,0 6px}}
+    @keyframes fadeIn{to{opacity:1}}
+    @keyframes zoomOut{to{transform:scale(1.4);opacity:0}}
+
+    /* When finished */
+    .intro-hide{animation:zoomOut .8s ease forwards}
+
+    /* ===================== NAV ===================== */
+    .nav{
+      position:fixed;top:0;left:0;width:100%;z-index:70;display:flex;align-items:center;justify-content:space-between;
+      padding:12px clamp(14px,4vw,32px);
+      transition:background .35s ease, box-shadow .35s ease, border-color .35s ease;
+      background:linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,0));
+      border-bottom:1px solid transparent;
+    }
+    .nav.scrolled{background:rgba(16,16,24,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);box-shadow:var(--shadow-lg)}
+    .brand{
+      display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-weight:900;letter-spacing:.18em;color:var(--red);
+      text-shadow:0 0 10px rgba(229,9,20,.45);
+    }
+    .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 18px var(--red)}
+    .links{display:flex;gap:18px;align-items:center}
+    .links a{color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem}
+    .links a:hover{color:var(--text)}
+    .chip{
+      padding:8px 12px;border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,.03);
+      font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem
+    }
+    .hamb{
+      display:none;width:26px;height:20px;position:relative;
+    }
+    .hamb span{position:absolute;left:0;width:100%;height:2px;background:var(--text);transition:transform .3s, top .3s, opacity .3s}
+    .hamb span:nth-child(1){top:0}
+    .hamb span:nth-child(2){top:9px}
+    .hamb span:nth-child(3){top:18px}
+    .hamb.active span:nth-child(1){top:9px;transform:rotate(45deg)}
+    .hamb.active span:nth-child(2){opacity:0}
+    .hamb.active span:nth-child(3){top:9px;transform:rotate(-45deg)}
+
+    .mobile-menu{
+      position:fixed;top:56px;left:0;right:0;background:rgba(16,16,24,.96);backdrop-filter:blur(8px);
+      display:none;flex-direction:column;padding:14px 18px;border-bottom:1px solid var(--border);z-index:65;
+    }
+    .mobile-menu.show{display:flex}
+    .mobile-menu a{padding:12px 6px;border-bottom:1px dashed var(--border);color:var(--muted)}
+    .mobile-menu a:last-child{border-bottom:0}
+
+    /* ===================== HERO ===================== */
+    header.hero{
+      min-height:92vh;display:grid;place-items:center;position:relative;isolation:isolate;
+      background:
+        radial-gradient(1600px 600px at 80% 20%, rgba(107,70,193,.18), transparent 60%),
+        radial-gradient(1100px 700px at 20% 0%, rgba(57,198,255,.15), transparent 60%),
+        linear-gradient(to bottom, #0b0b10 0%, #0b0b0f 40%, #0b0b0f 100%);
+    }
+    .hero-grid{
+      width:min(1200px,92vw);display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center
+    }
+    .h-title{
+      font-family:var(--font-head);font-weight:900;letter-spacing:.12em;
+      font-size:clamp(2rem,5.6vw,4.6rem);
+      color:var(--red);text-shadow:0 0 16px rgba(229,9,20,.45), 0 0 28px rgba(229,9,20,.25);
+      margin:0 0 8px;
+    }
+    .h-type{font-size:clamp(1rem,2.3vw,1.3rem);color:var(--muted);line-height:1.6}
+    .h-ctas{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+    .btn{
+      border:1px solid var(--border);background:linear-gradient( to bottom, rgba(255,255,255,.04), rgba(0,0,0,0));
+      color:var(--text);padding:10px 16px;border-radius:10px;font-weight:800;letter-spacing:.06em;cursor:pointer
+    }
+    .btn-primary{background:linear-gradient( to bottom, rgba(229,9,20,.25), rgba(229,9,20,.05));border-color:rgba(229,9,20,.55)}
+    .btn-ghost{background:transparent}
+    .stat{
+      display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:var(--radius-sm);
+      padding:10px 14px;font-weight:700;color:var(--muted)
+    }
+    .stat i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px var(--pink)}
+    .poster{
+      position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--border);
+      box-shadow:0 30px 80px rgba(0,0,0,.55);
+      transform:rotateX(8deg) rotateY(-4deg);
+    }
+    .poster img{aspect-ratio:4/3;object-fit:cover;filter:saturate(1.04) contrast(1.05) brightness(.9)}
+    .poster::after{
+      content:"";position:absolute;inset:0;background:linear-gradient( to bottom, transparent 60%, rgba(0,0,0,.7));
+    }
+    .floating-badge{
+      position:absolute;top:10px;right:10px;background:rgba(229,9,20,.85);color:#fff;padding:6px 10px;border-radius:999px;font-weight:900;letter-spacing:.12em;
+      box-shadow:0 0 20px rgba(229,9,20,.6)
+    }
+
+    /* ===================== SECTION SHELL ===================== */
+    section{padding:56px 0;border-top:1px solid var(--border);position:relative}
+    .container{width:min(1200px,92vw);margin:0 auto}
+    .s-head{
+      display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px
+    }
+    .s-title{
+      font-family:var(--font-head);letter-spacing:.18em;font-weight:900;color:var(--text);text-transform:uppercase
+    }
+    .s-sub{color:var(--muted)}
+    .bar{
+      height:3px;background:linear-gradient(90deg,var(--red),transparent);border-radius:99px;margin:8px 0 22px
+    }
+
+    /* ===================== PROJECTS ===================== */
+    .row{
+      display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);
+      overflow:auto;gap:14px;padding:8px 2px 14px;scroll-snap-type:x mandatory
+    }
+    .row::-webkit-scrollbar{height:8px}
+    .row::-webkit-scrollbar-thumb{background:linear-gradient(90deg,rgba(229,9,20,.5),rgba(229,9,20,.15));border-radius:5px}
+
+    .card{
+      position:relative;min-height:180px;border:1px solid var(--border);border-radius:14px;overflow:hidden;
+      background:var(--bg-3);scroll-snap-align:start;cursor:pointer;transition:transform .25s, box-shadow .25s
+    }
+    .card:hover{transform:translateY(-3px) scale(1.01);box-shadow:var(--shadow-lg)}
+    .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8}
+    .card .meta{
+      position:absolute;inset:auto 0 0 0;padding:12px;background:linear-gradient(to top, rgba(0,0,0,.9), rgba(0,0,0,0));
+    }
+    .chip-tech{
+      display:inline-flex;gap:8px;flex-wrap:wrap;margin-top:6px
+    }
+    .chip-tech span{border:1px solid var(--border);background:rgba(255,255,255,.06);padding:4px 8px;border-radius:8px;color:var(--muted);font-size:.8rem}
+
+    /* ===================== SKILLS ===================== */
+    .skill-grid{
+      display:grid;grid-template-columns:repeat(6,1fr);gap:12px
+    }
+    .skill{
+      background:linear-gradient( to bottom, rgba(255,255,255,.02), rgba(255,255,255,0));
+      border:1px solid var(--border);border-radius:12px;padding:14px;display:grid;gap:8px
+    }
+    .meter{height:10px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden;border:1px solid var(--border)}
+    .meter > i{display:block;height:100%;background:linear-gradient(90deg, var(--red), var(--pink));width:0}
+
+    /* ===================== EXPERIENCE ===================== */
+    .timeline{position:relative;padding-left:26px}
+    .timeline::before{
+      content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--red),transparent)
+    }
+    .xp{
+      position:relative;margin:18px 0;padding:12px 14px;border:1px solid var(--border);border-left:3px solid var(--red);
+      border-radius:12px;background:rgba(255,255,255,.02);box-shadow:0 12px 30px rgba(0,0,0,.25)
+    }
+    .xp::after{content:"";position:absolute;left:-3px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 16px rgba(229,9,20,.8)}
+    .xp h4{margin:0 0 4px;font-size:1.05rem}
+    .xp small{color:var(--muted)}
+
+    /* ===================== CONTACT ===================== */
+    .contact{
+      display:grid;grid-template-columns:1.1fr .9fr;gap:18px
+    }
+    .card-pane{
+      border:1px solid var(--border);border-radius:14px;background:rgba(255,255,255,.02);padding:16px
+    }
+    .form .group{display:grid;gap:6px;margin-bottom:10px}
+    .form input,.form textarea{
+      background:rgba(0,0,0,.35);border:1px solid var(--border);padding:12px;border-radius:10px;color:var(--text);outline:none;
+    }
+    .form textarea{min-height:120px;resize:vertical}
+    .note{font-size:.86rem;color:var(--muted)}
+    .toast{
+      position:fixed;right:16px;bottom:16px;background:rgba(0,0,0,.75);border:1px solid var(--border);color:#fff;padding:10px 14px;border-radius:10px;opacity:0;transform:translateY(8px);transition:all .25s
+    }
+    .toast.show{opacity:1;transform:translateY(0)}
+
+    /* ===================== FOOTER ===================== */
+    footer{padding:36px 0;border-top:1px solid var(--border);text-align:center;color:var(--muted)}
+    .social{display:flex;gap:16px;justify-content:center;margin-bottom:12px}
+    .dot2{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
+
+    /* ===================== UPSIDE DOWN MODE ===================== */
+    body.upside{
+      filter:invert(.94) hue-rotate(200deg) contrast(1.05) saturate(1.1);
+    }
+    .upside .brand{color:#09e5da;text-shadow:0 0 16px rgba(9,229,218,.5)}
+    .up-badge{margin-left:8px;border:1px dashed var(--border);padding:4px 8px;border-radius:8px;font-weight:900;color:var(--muted)}
+
+    /* ===================== UTIL ===================== */
+    .hide{display:none !important}
+    .glitch{position:relative}
+    .glitch::before,.glitch::after{
+      content:attr(data-text);position:absolute;left:0;top:0;filter:blur(.4px);opacity:.75;mix-blend-mode:screen
+    }
+    .glitch::before{color:#00fff6;transform:translate(-1px,0);animation:gl1 .8s infinite}
+    .glitch::after{color:#ff1f4b;transform:translate(1px,0);animation:gl2 .9s infinite}
+    @keyframes gl1{0%{transform:translate(-1px,0)}20%{transform:translate(-3px,1px)}40%{transform:translate(1px,-1px)}60%{transform:translate(-1px,1px)}80%{transform:translate(-2px,0)}100%{transform:translate(-1px,0)}}
+    @keyframes gl2{0%{transform:translate(1px,0)}20%{transform:translate(3px,-1px)}40%{transform:translate(-1px,1px)}60%{transform:translate(1px,-1px)}80%{transform:translate(2px,0)}100%{transform:translate(1px,0)}}
+
+    /* ===================== MEDIA ===================== */
+    @media (max-width:980px){
+      .hero-grid{grid-template-columns:1fr}
+      .skill-grid{grid-template-columns:repeat(3,1fr)}
+      .contact{grid-template-columns:1fr}
+      .links{display:none}
+      .hamb{display:block}
+    }
+    @media (max-width:620px){
+      .skill-grid{grid-template-columns:repeat(2,1fr)}
+      .h-title{letter-spacing:.08em}
+      .chip{display:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- ===================== INTRO ===================== -->
+  <div id="intro" class="intro-vcrt">
+    <div class="intro-wrap">
+      <span class="neon-border"></span>
+      <div class="intro-neon glitch" data-text="PORTFOLIO">PORTFOLIO</div>
+      <div class="intro-flare"></div>
+      <div class="intro-sub">ENTER • THE • UPSIDE • DESIGN</div>
+    </div>
+  </div>
+
+  <!-- ===================== NAV ===================== -->
+  <nav class="nav" id="nav">
+    <div class="brand">
+      <span class="dot"></span>
+      <span class="glitch" data-text="PORTFOLIO">PORTFOLIO</span>
+      <span class="up-badge" id="upBadge" title="Upside-Down mode is OFF">UP • OFF</span>
+    </div>
+    <div class="links" aria-label="Primary">
+      <a href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <span class="chip" id="chipUser">Guest</span>
+      <button class="btn btn-ghost" id="toggleUpside">Upside-Down</button>
+    </div>
+    <button class="hamb" id="hamb" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mMenu" role="menu">
+    <a href="#home" onclick="closeMenu()">Home</a>
+    <a href="#projects" onclick="closeMenu()">Projects</a>
+    <a href="#skills" onclick="closeMenu()">Skills</a>
+    <a href="#experience" onclick="closeMenu()">Experience</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+    <a href="#" id="mUpside">Toggle Upside-Down</a>
+  </div>
+
+  <!-- ===================== HERO ===================== -->
+  <header class="hero" id="home" aria-label="Home banner">
+    <div class="container hero-grid">
+      <div>
+        <h1 class="h-title">FULL STACK<br/>DEVELOPER</h1>
+        <p class="h-type" id="typeTarget"></p>
+        <div class="h-ctas">
+          <a class="btn btn-primary" href="#projects">View Work</a>
+          <button class="btn btn-ghost" id="playAmb">Play Ambience</button>
+          <a class="btn btn-ghost" href="mailto:tarakeshtarak118@gmail.com">Hire Me</a>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+          <div class="stat"><i></i> 50+ Projects</div>
+          <div class="stat"><i style="background:var(--cyan)"></i> 6+ Years</div>
+          <div class="stat"><i style="background:var(--lime)"></i> Cloud & JS</div>
+        </div>
+      </div>
+      <div class="poster">
+        <div class="floating-badge">STRANGER THEME</div>
+        <img
+          alt="Retro neon grid"
+          src="https://images.unsplash.com/photo-1520975922215-cd1a3d0f7c6b?q=80&w=1600&auto=format&fit=crop" />
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== PROJECTS ===================== -->
+  <section id="projects" aria-labelledby="projectsTitle">
+    <div class="container">
+      <div class="s-head">
+        <div>
+          <h2 id="projectsTitle" class="s-title">Recent Projects</h2>
+          <div class="bar"></div>
+        </div>
+        <div class="s-sub">Scroll horizontally • Click to open</div>
+      </div>
+      <div class="row" id="projRow" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ===================== SKILLS ===================== -->
+  <section id="skills" aria-labelledby="skillsTitle">
+    <div class="container">
+      <div class="s-head">
+        <div>
+          <h2 id="skillsTitle" class="s-title">Core Competencies</h2>
+          <div class="bar"></div>
+        </div>
+        <div class="s-sub">Auto-fills, animated meters</div>
+      </div>
+      <div class="skill-grid" id="skillGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===================== EXPERIENCE ===================== -->
+  <section id="experience" aria-labelledby="xpTitle">
+    <div class="container">
+      <div class="s-head">
+        <div>
+          <h2 id="xpTitle" class="s-title">Professional History</h2>
+          <div class="bar"></div>
+        </div>
+        <div class="s-sub">Timeline with neon nodes</div>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section id="contact" aria-labelledby="contactTitle">
+    <div class="container">
+      <div class="s-head">
+        <div>
+          <h2 id="contactTitle" class="s-title">Get In Touch</h2>
+          <div class="bar"></div>
+        </div>
+        <div class="s-sub">Email will open your client • demo form is validated</div>
+      </div>
+
+      <div class="contact">
+        <div class="card-pane">
+          <h3 style="margin:0 0 8px;font-family:var(--font-head);letter-spacing:.12em">Message</h3>
+          <form class="form" id="contactForm" novalidate>
+            <div class="group">
+              <label for="name">Name</label>
+              <input id="name" name="name" placeholder="Your full name" required/>
+            </div>
+            <div class="group">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required/>
+            </div>
+            <div class="group">
+              <label for="msg">Message</label>
+              <textarea id="msg" name="msg" placeholder="Tell me about your project..." required></textarea>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <button class="btn btn-primary" type="submit">Send</button>
+              <span class="note">This demo validates fields and shows a toast.</span>
+            </div>
+          </form>
+        </div>
+
+        <div class="card-pane">
+          <h3 style="margin:0 0 8px;font-family:var(--font-head);letter-spacing:.12em">About</h3>
+          <p style="color:var(--muted);line-height:1.7">
+            I craft cinematic, responsive web experiences with modern JavaScript, cloud-native backends,
+            and pixel-perfect UX. This page recreates the Stranger-style atmosphere with safe, original
+            visuals: neon reds, scanlines, VHS noise, glitches, and an Upside-Down filter.
+          </p>
+
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px">
+            <a class="btn btn-ghost" href="https://github.com/Tara-kesh" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/sadutarakesh/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a class="btn btn-ghost" href="#projects">View Projects</a>
+            <button class="btn btn-ghost" id="savePWA">Install (Demo)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <div class="social">
+      <div class="dot2"></div><div class="dot2"></div><div class="dot2"></div>
+    </div>
+    <div>© 2024–2025 Stranger-Theme Portfolio • Built with <span style="color:var(--red);font-weight:900">♥</span></div>
+  </footer>
+
+  <!-- ===================== AUDIO (ambient) ===================== -->
+  <audio id="amb" preload="auto" loop>
+    <source
+      src="https://cdn.pixabay.com/download/audio/2022/06/14/audio_4d9d0c0f9f.mp3?filename=80s-synthwave-ambient-112199.mp3"
+      type="audio/mpeg" />
+  </audio>
+
+  <!-- ===================== JS ===================== -->
+  <script>
+    /* ==========================================================
+       DATA
+       ========================================================== */
+    const DATA = {
+      projects: [
+        {
+          title:"Demogorgon Tracker",
+          img:"https://images.unsplash.com/photo-1549880338-65ddcdfd017b?q=80&w=1600&auto=format&fit=crop",
+          tech:["TypeScript","Next.js","Edge Functions"],
+          link:"https://example.com/demogorgon"
+        },
+        {
+          title:"Hawkins Library API",
+          img:"https://images.unsplash.com/photo-1529336953121-ad3a8e773bac?q=80&w=1600&auto=format&fit=crop",
+          tech:["Node","PostgreSQL","Prisma"],
+          link:"https://example.com/hawkins"
+        },
+        {
+          title:"Mind Flayer Viz",
+          img:"https://images.unsplash.com/photo-1538402079833-56c617f2d7a7?q=80&w=1600&auto=format&fit=crop",
+          tech:["D3.js","WebGL","Workers"],
+          link:"https://example.com/mindflayer"
+        },
+        {
+          title:"Scoops Ahoy POS",
+          img:"https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=1600&auto=format&fit=crop",
+          tech:["React","Redux Toolkit","Stripe"],
+          link:"https://example.com/scoops"
+        },
+        {
+          title:"Byers SafeNet",
+          img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1600&auto=format&fit=crop",
+          tech:["Go","gRPC","Zero-Trust"],
+          link:"https://example.com/safenet"
+        },
+        {
+          title:"The Upside CMS",
+          img:"https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1600&auto=format&fit=crop",
+          tech:["Svelte","Cloudflare D1","KV"],
+          link:"https://example.com/upcms"
+        }
+      ],
+      skills: [
+        {name:"JavaScript / TypeScript", level:95},
+        {name:"React / Next.js", level:92},
+        {name:"Node / APIs", level:90},
+        {name:"Databases (Postgres/NoSQL)", level:86},
+        {name:"AWS / Docker / CI", level:84},
+        {name:"HTML / CSS / Animations", level:96},
+        {name:"Web Security", level:82},
+        {name:"Testing (Jest/Playwright)", level:80},
+        {name:"WebGL / Canvas", level:72},
+        {name:"Design Systems", level:88},
+        {name:"Performance", level:90},
+        {name:"Accessibility", level:85}
+      ],
+      experience: [
+        {role:"Lead Software Architect", company:"Innovative Solutions LLC", dates:"2023 – Present",
+         desc:"Designed micro-frontends, platform APIs and real-time features across squads. Led performance & security initiatives."},
+        {role:"Full-Stack Developer", company:"Digital Agency Inc", dates:"2020 – 2023",
+         desc:"Built & maintained 10+ client products (MERN/Next). Implemented CI/CD, analytics, and SEO pipelines."},
+        {role:"Freelance", company:"Self-Employed", dates:"2018 – 2020",
+         desc:"Delivered end-to-end responsive apps with animations and CMS integrations for startups and creators."}
+      ]
+    };
+
+    /* ==========================================================
+       INTRO TIMELINE
+       ========================================================== */
+    const intro = document.getElementById("intro");
+    window.addEventListener("load", () => {
+      setTimeout(()=> {
+        intro.classList.add("intro-hide");
+        setTimeout(()=> intro.remove(), 900);
+      }, 2200);
+    });
+
+    /* ==========================================================
+       NAV: SCROLL + MOBILE MENU
+       ========================================================== */
+    const nav = document.getElementById("nav");
+    const hamb = document.getElementById("hamb");
+    const mMenu = document.getElementById("mMenu");
+    const upBadge = document.getElementById("upBadge");
+
+    const onScroll = () => {
+      if (scrollY > 30) nav.classList.add("scrolled");
+      else nav.classList.remove("scrolled");
+    };
+    addEventListener("scroll", onScroll);
+
+    hamb.addEventListener("click", () => {
+      hamb.classList.toggle("active");
+      mMenu.classList.toggle("show");
+    });
+    function closeMenu(){
+      hamb.classList.remove("active");
+      mMenu.classList.remove("show");
+    }
+    document.querySelectorAll(".mobile-menu a").forEach(a=>{
+      a.addEventListener("click", e=>{
+        if(a.getAttribute("href").startsWith("#")) closeMenu();
+      });
+    });
+
+    /* ==========================================================
+       TYPEWRITER
+       ========================================================== */
+    const TYPER_TEXT = [
+      "Building robust, scalable web apps.",
+      "Cinematic UI • Neon micro-interactions.",
+      "Cloud-native APIs & real-time systems.",
+      "Security, performance, accessibility—first."
+    ];
+    const typeTarget = document.getElementById("typeTarget");
+    let tIndex = 0, cIndex = 0, del = false;
+    function typeLoop(){
+      const phrase = TYPER_TEXT[tIndex];
+      typeTarget.textContent = phrase.slice(0, cIndex) + (Date.now()%800<400?"▌":"");
+      if(!del) cIndex++;
+      else cIndex--;
+      if(!del && cIndex === phrase.length+1){ del = true; setTimeout(typeLoop, 1200); return; }
+      if(del && cIndex===0){ del=false; tIndex=(tIndex+1)%TYPER_TEXT.length; }
+      setTimeout(typeLoop, del? 16: 28);
+    }
+    typeLoop();
+
+    /* ==========================================================
+       AMBIENT AUDIO
+       ========================================================== */
+    const amb = document.getElementById("amb");
+    const playAmb = document.getElementById("playAmb");
+    let ambOn = false;
+    function toggleAmb(){
+      ambOn = !ambOn;
+      playAmb.textContent = ambOn? "Pause Ambience":"Play Ambience";
+      amb.volume = 0.2;
+      ambOn ? amb.play().catch(()=>{}) : amb.pause();
+    }
+    playAmb.addEventListener("click", toggleAmb);
+
+    /* ==========================================================
+       BUILD PROJECT ROW
+       ========================================================== */
+    const projRow = document.getElementById("projRow");
+    function card(p){
+      const el = document.createElement("article");
+      el.className = "card";
+      el.innerHTML = `
+        <img alt="${p.title}" src="${p.img}">
+        <div class="meta">
+          <div style="font-weight:900;letter-spacing:.04em">${p.title}</div>
+          <div class="chip-tech">${p.tech.map(t=>`<span>${t}</span>`).join("")}</div>
+        </div>
+      `;
+      el.addEventListener("click", ()=> window.open(p.link, "_blank"));
+      return el;
+    }
+    DATA.projects.forEach(p=> projRow.appendChild(card(p)));
+
+    /* ==========================================================
+       BUILD SKILLS GRID (animate meters on view)
+       ========================================================== */
+    const skillGrid = document.getElementById("skillGrid");
+    DATA.skills.forEach(s=>{
+      const el = document.createElement("div");
+      el.className="skill";
+      el.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <b>${s.name}</b><span style="color:var(--muted)">${s.level}%</span>
+        </div>
+        <div class="meter"><i style="width:0"></i></div>
+      `;
+      skillGrid.appendChild(el);
+    });
+    const io = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.querySelector(".meter > i").style.width =
+            e.target.querySelector("span").textContent;
+          io.unobserve(e.target);
+        }
+      });
+    },{threshold:.35});
+    document.querySelectorAll(".skill").forEach(s=> io.observe(s));
+
+    /* ==========================================================
+       BUILD EXPERIENCE TIMELINE
+       ========================================================== */
+    const timeline = document.getElementById("timeline");
+    DATA.experience.forEach(x=>{
+      const el = document.createElement("div");
+      el.className="xp";
+      el.innerHTML = `
+        <h4>${x.role}</h4>
+        <small>${x.company} • ${x.dates}</small>
+        <p style="margin:.35rem 0 0;color:var(--muted)">${x.desc}</p>
+      `;
+      timeline.appendChild(el);
+    });
+
+    /* ==========================================================
+       CONTACT FORM (demo validation + toast)
+       ========================================================== */
+    const form = document.getElementById("contactForm");
+    const toast = document.createElement("div");
+    toast.className="toast";
+    document.body.appendChild(toast);
+
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(()=> toast.classList.remove("show"), 2200);
+    }
+
+    form.addEventListener("submit", (e)=>{
+      e.preventDefault();
+      const fd = new FormData(form);
+      const name = (fd.get("name")+"").trim();
+      const email = (fd.get("email")+"").trim();
+      const msg = (fd.get("msg")+"").trim();
+      if(!name || !email || !msg){ showToast("Please fill all fields."); return; }
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ showToast("Please enter a valid email."); return; }
+      form.reset();
+      showToast("Thanks! I will reply soon.");
+    });
+
+    /* ==========================================================
+       UPSIDE-DOWN MODE
+       ========================================================== */
+    const toggleUpside = document.getElementById("toggleUpside");
+    const mUpside = document.getElementById("mUpside");
+    let upside = false;
+    function setUpside(v){
+      upside = v;
+      document.body.classList.toggle("upside", upside);
+      upBadge.textContent = upside? "UP • ON":"UP • OFF";
+      upBadge.title = upside? "Upside-Down mode is ON":"Upside-Down mode is OFF";
+    }
+    toggleUpside.addEventListener("click", ()=> setUpside(!upside));
+    mUpside.addEventListener("click", (e)=>{e.preventDefault(); setUpside(!upside); closeMenu();});
+
+    /* ==========================================================
+       SMALL PWA-LIKE SAVE (DEMO)
+       ========================================================== */
+    const saveBtn = document.getElementById("savePWA");
+    saveBtn.addEventListener("click", ()=>{
+      showToast("Add to Home Screen by bookmarking this page.");
+    });
+
+    /* ==========================================================
+       USER CHIP (mock guest/login)
+       ========================================================== */
+    const chipUser = document.getElementById("chipUser");
+    // just a playful random name each load
+    const aliases = ["Guest","El","Max","Dustin","Will","Lucas","Mike","Hopper"];
+    chipUser.textContent = aliases[Math.floor(Math.random()*aliases.length)];
+
+    /* ==========================================================
+       ACCESSIBILITY / KEYBOARD
+       ========================================================== */
+    // close mobile menu with ESC
+    addEventListener("keydown", (e)=>{
+      if(e.key==="Escape") closeMenu();
+    });
+
+    /* ==========================================================
+       POLISH: Smooth anchor scroll for older browsers
+       ========================================================== */
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener("click", (e)=>{
+        const id = a.getAttribute("href").slice(1);
+        if(!id) return;
+        const el = document.getElementById(id);
+        if(el){
+          e.preventDefault();
+          window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - 64, behavior:"smooth"});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
